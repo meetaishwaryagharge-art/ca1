@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Legal India: Registration, GST, Compliance & Audit</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+  :root {
+    --navy: #0a1f44;
+    --navy-dark: #060f22;
+    --navy-mid: #112255;
+    --orange: #e87722;
+    --orange-light: #f5922a;
+    --orange-pale: #fff3e8;
+    --gold: #f4a425;
+    --white: #ffffff;
+    --off-white: #f8f5f0;
+    --light-gray: #eef1f7;
+    --text-muted: #6b7a9a;
+    --border: rgba(10,31,68,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* TICKER */
+  .ticker-bar {
+    background: var(--orange);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+  .ticker-item { display: inline-block; margin: 0 3rem; }
+  .ticker-item i { margin-right: 6px; }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.78rem;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .top-bar a { color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.2s; }
+  .top-bar a:hover { color: var(--orange); }
+  .top-bar .divider { margin: 0 12px; opacity: 0.3; }
+
+  /* NAVBAR */
+  .navbar {
+    background: var(--white);
+    padding: 0;
+    box-shadow: 0 2px 24px rgba(10,31,68,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--orange);
+  }
+  .navbar-brand {
+    padding: 12px 0;
+  }
+  .navbar-brand img { height: 46px; }
+  .brand-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .brand-text span { color: var(--orange); }
+  .brand-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy) !important;
+    padding: 1.4rem 0.85rem !important;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .navbar-nav .nav-link:hover,
+  .navbar-nav .nav-link.active { color: var(--orange) !important; }
+  .navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; right: 50%;
+    height: 3px;
+    background: var(--orange);
+    transition: all 0.3s;
+  }
+  .navbar-nav .nav-link:hover::after { left: 0; right: 0; }
+
+  .dropdown-menu {
+    border: none;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 20px 60px rgba(10,31,68,0.15);
+    padding: 1.5rem;
+    min-width: 220px;
+    animation: fadeDown 0.2s ease;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .dropdown-menu h6 {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .dropdown-item {
+    font-size: 0.82rem;
+    color: var(--navy);
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .dropdown-item:hover { background: var(--orange-pale); color: var(--orange); padding-left: 1rem; }
+
+  .nav-cta {
+    background: var(--orange);
+    color: #fff !important;
+    border-radius: 6px;
+    padding: 0.5rem 1.2rem !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: auto 0;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--navy) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 88vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(232,119,34,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(244,164,37,0.1) 0%, transparent 60%);
+  }
+  .hero-geo {
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    border: 2px solid rgba(232,119,34,0.12);
+    border-radius: 50%;
+  }
+  .hero-geo::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(232,119,34,0.08);
+    border-radius: 50%;
+  }
+  .hero-geo::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border: 1px solid rgba(232,119,34,0.05);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,119,34,0.15);
+    border: 1px solid rgba(232,119,34,0.3);
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem;
+    max-width: 520px;
+    line-height: 1.8;
+    margin-top: 1.2rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+
+  .btn-primary-oli {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+  .btn-primary-oli:hover { background: var(--gold); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,119,34,0.4); }
+
+  .btn-outline-oli {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+  .btn-outline-oli:hover { border-color: var(--orange); color: var(--orange); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item .num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.2rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .stat-item .label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2.5rem;
+    animation: fadeUp 0.6s 0.35s ease both;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .hero-pill:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--orange);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--orange);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .section-title span { color: var(--orange); }
+
+  /* ABOUT */
+  .about-section {
+    padding: 100px 0;
+    background: var(--off-white);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-section::before {
+    content: 'LEGAL';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 14rem;
+    color: rgba(10,31,68,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .about-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 4px 40px rgba(10,31,68,0.07);
+    height: 100%;
+  }
+  .about-highlight {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 3rem;
+    height: 100%;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-highlight::before {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: var(--orange);
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .about-highlight p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.85);
+    position: relative;
+  }
+  .about-highlight strong { color: var(--orange); }
+
+  /* SERVICES */
+  .services-section {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    height: 100%;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .service-card:hover {
+    border-color: transparent;
+    box-shadow: 0 12px 48px rgba(10,31,68,0.12);
+    transform: translateY(-4px);
+    color: inherit;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 56px; height: 56px;
+    background: var(--orange-pale);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    color: var(--orange);
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-icon {
+    background: var(--orange);
+    color: #fff;
+  }
+  .service-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+  .service-card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .service-card .learn-more {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .service-card:hover .learn-more { gap: 10px; }
+
+  /* ODR HIGHLIGHT */
+  .odr-section {
+    padding: 100px 0;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .odr-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(232,119,34,0.1);
+    border-radius: 50%;
+  }
+  .odr-section::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border: 1px solid rgba(232,119,34,0.07);
+    border-radius: 50%;
+  }
+  .odr-badge {
+    display: inline-block;
+    background: rgba(232,119,34,0.2);
+    color: var(--orange);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+  .odr-section .section-title { color: #fff; }
+  .odr-panel {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+  }
+  .odr-panel h5 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .odr-panel p { color: rgba(255,255,255,0.6); font-size: 0.82rem; line-height: 1.7; }
+  .odr-list { list-style: none; padding: 0; }
+  .odr-list li {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.82rem;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .odr-list li::before {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* FOUNDER */
+  .founder-section {
+    padding: 100px 0;
+    background: var(--off-white);
+  }
+  .founder-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.5;
+    border-left: 4px solid var(--orange);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+  .founder-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 40px rgba(10,31,68,0.07);
+  }
+  .media-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .exp-logo {
+    background: var(--light-gray);
+    border-radius: 8px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .exp-logo span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* WHY US */
+  .why-section {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .why-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .why-card:hover {
+    background: var(--off-white);
+    transform: translateY(-4px);
+  }
+  .why-icon {
+    width: 72px; height: 72px;
+    background: var(--orange-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.8rem;
+    color: var(--orange);
+    transition: all 0.3s;
+  }
+  .why-card:hover .why-icon {
+    background: var(--orange);
+    color: #fff;
+  }
+  .why-card h6 {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--navy);
+    margin-top: 0.5rem;
+  }
+
+  /* PARTNERS */
+  .partners-section {
+    padding: 60px 0;
+    background: var(--light-gray);
+    overflow: hidden;
+  }
+  .partners-track {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    animation: scroll 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .partner-item {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 2px 12px rgba(10,31,68,0.06);
+  }
+
+  /* EVENTS */
+  .events-section {
+    padding: 100px 0;
+    background: var(--off-white);
+  }
+  .event-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 4px 24px rgba(10,31,68,0.08);
+    transition: transform 0.3s;
+  }
+  .event-card:hover { transform: translateY(-4px); }
+  .event-img {
+    height: 200px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.1);
+  }
+  .event-body { padding: 1.2rem 1.5rem; }
+  .event-body h6 {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+  }
+  .event-tag {
+    background: var(--orange-pale);
+    color: var(--orange);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.6);
+    padding: 80px 0 0;
+  }
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #fff;
+  }
+  .footer-logo-text span { color: var(--orange); }
+  .footer-tagline {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+  }
+  footer h6 {
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  footer ul { list-style: none; padding: 0; }
+  footer ul li { margin-bottom: 6px; }
+  footer ul li a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+  }
+  footer ul li a:hover { color: var(--orange); }
+  .footer-social a {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .footer-social a:hover { background: var(--orange); color: #fff; }
+  .footer-bottom {
+    margin-top: 60px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.75rem;
+  }
+  .footer-bottom a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    margin-left: 16px;
+    transition: color 0.2s;
+  }
+  .footer-bottom a:hover { color: var(--orange); }
+  .footer-disclaimer {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    font-size: 0.73rem;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+    margin-top: 40px;
+  }
+  .footer-disclaimer strong { color: rgba(255,255,255,0.5); }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: var(--orange);
+    padding: 20px 0;
+  }
+  .contact-strip .phone {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .contact-strip .email {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* LOGIN BUTTON */
+  .login-btn {
+    background: transparent;
+    border: 2px solid var(--orange);
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    margin: auto 0;
+  }
+  .login-btn:hover { background: var(--orange); color: #fff; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .navbar-nav .nav-link { padding: 0.75rem 1rem !important; }
+    .hero { min-height: 70vh; padding: 60px 0; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item"><i class="bi bi-gift-fill"></i> Celebrating India's Win! Get 15% off | Code: INDT20</span>
+    <span class="ticker-item"><i class="bi bi-gift-fill"></i> Celebrating India's Win! Get 15% off | Code: INDT20</span>
+    <span class="ticker-item"><i class="bi bi-gift-fill"></i> Celebrating India's Win! Get 15% off | Code: INDT20</span>
+    <span class="ticker-item"><i class="bi bi-gift-fill"></i> Celebrating India's Win! Get 15% off | Code: INDT20</span>
+    <span class="ticker-item"><i class="bi bi-gift-fill"></i> Celebrating India's Win! Get 15% off | Code: INDT20</span>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <i class="bi bi-telephone-fill me-1"></i>
+      <a href="tel:08069029400">08069029400</a>
+      <span class="divider">|</span>
+      <i class="bi bi-envelope-fill me-1"></i>
+      <a href="mailto:info@onlinelegalindia.com">info@onlinelegalindia.com</a>
+    </div>
+    <div>
+      <a href="https://www.onlinelegalindia.in/customers/login" class="me-3"><i class="bi bi-person-circle me-1"></i>Already registered? Login now</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-xl">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="https://www.onlinelegalindia.com/">
+      <div>
+        <div class="brand-text">Online <span>Legal</span> India</div>
+        <div class="brand-sub">India's #1 Legal & Compliance Platform</div>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <i class="bi bi-list fs-2 text-navy" style="color:var(--navy)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Trademark</a>
+          <div class="dropdown-menu">
+            <h6>Trademark</h6>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/trademark-registration/">Trademark Registration</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/trademark-renewal/">Trademark Renewal</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/trademark-objection-reply/">Trademark Objection</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/trademark-opposition-india/">Trademark Opposition</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/trademark-assignment/">Trademark Assignment</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/logo-design/">Logo Design</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/series-trademark/">Series Trademark</a>
+            <hr class="my-2">
+            <h6>Copyright</h6>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/online-copyright-registration/">Copyright Registration</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Company</a>
+          <div class="dropdown-menu" style="min-width:280px">
+            <h6>Incorporation</h6>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/company-registration/private-company-registration/">Private Limited Company</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/company-registration/llp-partnership/">LLP Registration</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/company-registration/one-person-company-registration/">One Person Company</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/company-registration/public-limited-company/">Public Limited Company</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/company-registration/section-8-company-registration/">Section 8 Company</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/company-registration/nidhi-company-registration/">Nidhi Company Registration</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/company-registration/indian-subsidiary/">Indian Subsidiary Registration</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://www.onlinelegalindia.com/services/iso-certification/">ISO</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Licenses</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/fssai-registration/">FSSAI Registration</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/fssai-renewal/">FSSAI Renewal</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/fssai-modification/">FSSAI Modification</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/online-iec-code-import-export-license/">Import Export Code</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/iec-certificate-modification/">IEC Modification</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/fssai-annual-return-filing/">FSSAI Annual Return</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/bis-certificate/">BIS Certificate</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Tax & GST</a>
+          <div class="dropdown-menu">
+            <h6>GST</h6>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/gst-registration/">GST Registration</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/gst-return-filing/">GST Return Filing</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/online-gst-nil-return-filing/">GST Nil Return</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/gst-modification/">GST Modification</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/gstr-9-annual-filing/">GSTR-9 Annual Filing</a>
+            <hr class="my-2">
+            <h6>Compliance</h6>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/online-annual-compliance-filing/">Annual Compliance</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/online-bookkeeping-service/">Online Bookkeeping</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/online-tax-pfesi-registration/">PF-ESIC Registration</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/online-tax-pfesi-return/">PF-ESIC Return Filing</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Legal (ODR)</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/consumer-dispute-odr/">Consumer Dispute</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/labour-dispute-odr/">Labour Dispute</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/insurance-claim-dispute-odr/">Insurance Dispute</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/property-dispute/">Property Dispute</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/business-dispute/">Business Dispute</a>
+            <a class="dropdown-item" href="https://www.onlinelegalindia.com/services/legal/">Other Legal Dispute</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://www.onlinelegalindia.com/services/hr-compliance/">HR & Payroll</a>
+        </li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <a href="https://www.onlinelegalindia.in/customers/login" class="login-btn">Login</a>
+        <a href="https://www.onlinelegalindia.com/services/" class="btn-primary-oli" style="padding:10px 20px;font-size:0.75rem">All Services <i class="bi bi-grid-3x3-gap-fill"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-geo"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-badge">
+          <i class="bi bi-award-fill"></i>
+          India's #1 All-in-One Legal Platform
+        </div>
+        <h1>
+          Business Registration,<br>
+          Compliance &<br>
+          <span>Legal Tech</span> — All Here.
+        </h1>
+        <p>Online Legal India is India's first and only all-in-one platform for business registration, licences, GST & tax, regulatory compliance, ODR-enabled legal support, audit, HR & payroll.</p>
+        <div class="hero-pills">
+          <a href="https://www.onlinelegalindia.com/services/company-registration-all/" class="hero-pill">Company Registration</a>
+          <a href="https://www.onlinelegalindia.com/services/trademark-all/" class="hero-pill">Trademark</a>
+          <a href="https://www.onlinelegalindia.com/services/iso-certification/" class="hero-pill">ISO Certification</a>
+          <a href="https://www.onlinelegalindia.com/services/gst-registration/" class="hero-pill">GST Registration</a>
+          <a href="https://www.onlinelegalindia.com/services/consumer-dispute-odr/" class="hero-pill">Consumer Dispute</a>
+          <a href="https://www.onlinelegalindia.com/services/compliance/" class="hero-pill">Business Compliance</a>
+          <a href="https://www.onlinelegalindia.com/services/tax/" class="hero-pill">Tax & Accounting</a>
+          <a href="https://www.onlinelegalindia.com/services/licenses/" class="hero-pill">Licenses</a>
+          <a href="https://www.onlinelegalindia.com/services/hr-compliance/" class="hero-pill">HR & Payroll</a>
+        </div>
+        <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+          <a href="https://www.onlinelegalindia.com/services/" class="btn-primary-oli">Explore All Services <i class="bi bi-arrow-right"></i></a>
+          <a href="tel:08069029400" class="btn-outline-oli"><i class="bi bi-telephone-fill"></i> 08069029400</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="num">5L+</div>
+            <div class="label">Happy Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">24/7</div>
+            <div class="label">Customer Support</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">ISO</div>
+            <div class="label">Certified</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">DPIIT</div>
+            <div class="label">Recognised</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5 reveal">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Who We <span>Are</span></h2>
+        <div class="about-card mt-4">
+          <p style="font-size:1rem; line-height:1.9; color:var(--text-muted)">
+            Online Legal India is a brand of <strong>FastInfo Legal Services Pvt. Ltd.</strong>, registered under the Companies Act, 2013.
+          </p>
+          <p style="font-size:0.9rem; line-height:1.9; color:var(--text-muted); margin-top:1rem">
+            Our core panel consists of diligent professionals, all under one roof. They provide solutions to all individuals, business persons, corporate bodies and others for the issues faced by them in their everyday life.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge rounded-pill" style="background:var(--orange-pale);color:var(--orange);font-size:0.75rem;padding:7px 14px"><i class="bi bi-patch-check-fill me-1"></i>Govt. Recognised</span>
+            <span class="badge rounded-pill" style="background:var(--orange-pale);color:var(--orange);font-size:0.75rem;padding:7px 14px"><i class="bi bi-shield-fill-check me-1"></i>ISO Certified</span>
+            <span class="badge rounded-pill" style="background:var(--orange-pale);color:var(--orange);font-size:0.75rem;padding:7px 14px"><i class="bi bi-people-fill me-1"></i>5 Lakh+ Customers</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="about-highlight">
+          <p>
+            <strong>Online Legal India</strong> is India's 1st & only all-in-one platform, that provides business registration, licences, GST & tax, regulatory compliance, ODR-enabled legal support, audit, HR & payroll — all under one roof.
+          </p>
+          <div class="row g-3 mt-3">
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:1.2rem">
+                <i class="bi bi-building-fill" style="color:var(--orange);font-size:1.5rem"></i>
+                <div style="color:#fff;font-weight:700;margin-top:8px;font-size:0.9rem">Business Registration</div>
+                <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:4px">Pvt. Ltd., LLP, OPC & more</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:1.2rem">
+                <i class="bi bi-receipt-cutoff" style="color:var(--orange);font-size:1.5rem"></i>
+                <div style="color:#fff;font-weight:700;margin-top:8px;font-size:0.9rem">GST & Tax</div>
+                <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:4px">Registration, Filing & Compliance</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:1.2rem">
+                <i class="bi bi-scales" style="color:var(--orange);font-size:1.5rem"></i>
+                <div style="color:#fff;font-weight:700;margin-top:8px;font-size:0.9rem">Legal Disputes (ODR)</div>
+                <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:4px">Online dispute resolution</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:1.2rem">
+                <i class="bi bi-person-gear" style="color:var(--orange);font-size:1.5rem"></i>
+                <div style="color:#fff;font-weight:700;margin-top:8px;font-size:0.9rem">HR & Payroll</div>
+                <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:4px">Compliance & team management</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label justify-content-center">What We Do</div>
+      <h2 class="section-title">Our <span>Services</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/trademark-registration/" class="service-card">
+          <div class="service-icon"><i class="bi bi-bookmark-star-fill"></i></div>
+          <h5>Trademark Registration Online</h5>
+          <p>Register your trademark (brand name, logo, slogan, icon, etc.) from anywhere in India through our online registration assistance services.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/iso-certification" class="service-card">
+          <div class="service-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <h5>ISO Registration</h5>
+          <p>Get your ISO Certification support from anywhere in India and enhance your business credibility with globally recognized standards.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/gst-online/" class="service-card">
+          <div class="service-icon"><i class="bi bi-receipt-cutoff"></i></div>
+          <h5>GST Registration Services</h5>
+          <p>Online Legal India supports you to meet GST compliance for your business seamlessly and efficiently.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/company-registration/" class="service-card">
+          <div class="service-icon"><i class="bi bi-building-fill-add"></i></div>
+          <h5>Company Registration</h5>
+          <p>We have professionals to support everything online on the ROC portal and relieve you of any burden.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/online-iec-code-import-export-license/" class="service-card">
+          <div class="service-icon"><i class="bi bi-globe2"></i></div>
+          <h5>Import Export Code Registration</h5>
+          <p>Get an IEC code from the DGFT, Ministry of Commerce and Industry, Govt. of India, through our support.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/consumer-dispute-odr" class="service-card">
+          <div class="service-icon"><i class="bi bi-shield-fill-exclamation"></i></div>
+          <h5>Consumer Dispute</h5>
+          <p>Say goodbye to long legal battles — Online Legal India assists you to quick and smart consumer dispute resolution, online.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/fssai-registration/" class="service-card">
+          <div class="service-icon"><i class="bi bi-cup-hot-fill"></i></div>
+          <h5>FSSAI Registration</h5>
+          <p>Register FSSAI with our support for certificates and licenses to run your food business flawlessly with perfect compliance.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/online-dispute-resolution/" class="service-card">
+          <div class="service-icon"><i class="bi bi-chat-square-text-fill"></i></div>
+          <h5>Online Dispute Resolution</h5>
+          <p>Avoid courtroom stress by resolving disputes online with our professional ODR assistance, available anytime, anywhere.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/virtual-cxo-services/" class="service-card">
+          <div class="service-icon"><i class="bi bi-person-workspace"></i></div>
+          <h5>Virtual CXO Services</h5>
+          <p>Virtual CXO leadership support to help startups and MSMEs decide faster, scale with confidence, and avoid costly growth mistakes.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/corporate-compliance-governance/" class="service-card">
+          <div class="service-icon"><i class="bi bi-diagram-3-fill"></i></div>
+          <h5>Corporates</h5>
+          <p>Strategic Advisory for Enterprises, Corporates & Institutional Businesses.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <a href="https://www.onlinelegalindia.com/services/hr-compliance/" class="service-card">
+          <div class="service-icon"><i class="bi bi-people-fill"></i></div>
+          <h5>HR Compliance</h5>
+          <p>All-in-one HR software for payroll, compliance & team management. Automate tasks, save time & improve efficiency today.</p>
+          <div class="learn-more">Click Here <i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-12 text-center mt-3 reveal">
+        <a href="https://www.onlinelegalindia.com/services/" class="btn-primary-oli">View All Services <i class="bi bi-grid-3x3-gap-fill ms-1"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ODR SECTION -->
+<section class="odr-section">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="odr-badge">ODR Platform Upgrade</div>
+        <h2 class="section-title" style="color:#fff">Our ODR Platform Gets a Major Upgrade with Justice Katriar (Retd.) <span>Joining Online Legal India</span></h2>
+        <p style="color:rgba(255,255,255,0.65);margin-top:1rem;line-height:1.8;font-size:0.9rem">
+          <strong style="color:var(--orange)">Mediator & Arbitrator,</strong> Justice Patna High Court (Retd.)
+        </p>
+        <p style="color:rgba(255,255,255,0.6);margin-top:0.5rem;font-size:0.85rem;line-height:1.8">Currently conducting arbitration proceedings assigned by Supreme Court, Delhi High Court, Patna High Court, Jharkhand High Court & FICCI.</p>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="odr-panel">
+              <h5><i class="bi bi-bank2 me-2" style="color:var(--orange)"></i>Currently Conducting Arbitration For:</h5>
+              <ul class="odr-list mt-2">
+                <li>Supreme Court of India</li>
+                <li>Delhi High Court</li>
+                <li>Patna High Court</li>
+                <li>Jharkhand High Court</li>
+                <li>Indian Council of Arbitration (FICCI)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="odr-panel">
+              <h5><i class="bi bi-list-check me-2" style="color:var(--orange)"></i>Panel of Arbitrators For:</h5>
+              <ul class="odr-list mt-2">
+                <li>Delhi High Court Arbitration Council</li>
+                <li>ONGC</li>
+                <li>GAIL (India) Ltd.</li>
+                <li>MMTC Ltd.</li>
+                <li>NTPC Ltd</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal">
+        <div class="section-label">Meet Our Founder</div>
+        <h2 class="section-title">Rajesh <span>Kewat</span></h2>
+        <div class="founder-quote">"You don't need MONEY to build your business empire, what you need is big dreams & a SHARP MIND!"</div>
+        <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.9">
+          The Founder & CEO of Online Legal India, Mr. Rajesh Kewat had the courage to sacrifice his well paid job at Oxford and turn his startup dream into a multi crore turnover company.
+        </p>
+        <div class="mt-3">
+          <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem">Past Experiences</div>
+          <div class="exp-logo"><span>Oxford</span></div>
+          <div class="exp-logo"><span>Pearson</span></div>
+          <div class="exp-logo"><span>Educomp</span></div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="founder-card">
+          <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem">As Featured In</div>
+          <div>
+            <span class="media-badge">Zee News</span>
+            <span style="font-size:0.82rem;color:var(--text-muted)">Meet Rajesh Kewat, The Small Town Entrepreneur Behind Online Legal India's Success</span>
+          </div>
+          <hr style="opacity:0.1;margin:1rem 0">
+          <div>
+            <span class="media-badge" style="background:var(--orange)">TEDx</span>
+            <span style="font-size:0.82rem;color:var(--text-muted)">From Rs. 2000 Salary to Multi-Crore Turnover Company | Rajesh Kewat | TEDxPradhikaran</span>
+          </div>
+          <hr style="opacity:0.1;margin:1rem 0">
+          <div>
+            <span class="media-badge" style="background:#0070f3">Forbes</span>
+            <span style="font-size:0.82rem;color:var(--text-muted)">Mr. Rajesh Kewat featured in the special edition of Forbes India Magazine — Showstoppers 2022-23</span>
+          </div>
+          <hr style="opacity:0.1;margin:1rem 0">
+          <div>
+            <span class="media-badge" style="background:#e63946">Asia One</span>
+            <span style="font-size:0.82rem;color:var(--text-muted)">Rajesh Kewat — a man who lost everything for his love & attained great success within just 500 days</span>
+          </div>
+          <hr style="opacity:0.1;margin:1rem 0">
+          <div>
+            <span class="media-badge" style="background:#2d6a4f">Mid Day</span>
+            <span style="font-size:0.82rem;color:var(--text-muted)">Rajesh Kewat Conferred with Businessman of the Year Award at Brands Impact NFA 2022</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label justify-content-center">Gallery</div>
+      <h2 class="section-title">Events <span>Gallery</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="event-card">
+          <div class="event-img" style="background:linear-gradient(135deg,var(--navy),var(--navy-mid))">
+            <i class="bi bi-trophy-fill" style="font-size:3rem;color:var(--orange);opacity:0.8"></i>
+          </div>
+          <div class="event-body">
+            <div class="event-tag">Award</div>
+            <h6>Businessman of the Year</h6>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Brands Impact NFA 2022 — Award ceremony alongside Malaika Arora</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="event-card">
+          <div class="event-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+            <i class="bi bi-mic-fill" style="font-size:3rem;color:var(--gold);opacity:0.8"></i>
+          </div>
+          <div class="event-body">
+            <div class="event-tag" style="background:#fff8e0;color:var(--gold)">TEDx</div>
+            <h6>TEDx Pradhikaran</h6>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">A TEDx Featured Journey — From Rs. 2000 Salary to Multi-Crore Turnover</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="event-card">
+          <div class="event-img" style="background:linear-gradient(135deg,#0f2027,#203a43)">
+            <i class="bi bi-mortarboard-fill" style="font-size:3rem;color:#6dcffe;opacity:0.8"></i>
+          </div>
+          <div class="event-body">
+            <div class="event-tag" style="background:#e8f4ff;color:#1565c0">Education</div>
+            <h6>IIT Kharagpur</h6>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Speaking engagement and collaboration with IIT Kharagpur students and faculty</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners-section">
+  <div class="container mb-4">
+    <div class="text-center">
+      <div class="section-label justify-content-center" style="font-size:0.65rem">We Are Associated With</div>
+    </div>
+  </div>
+  <div style="overflow:hidden">
+    <div class="partners-track">
+      <div class="partner-item"><i class="bi bi-google me-2" style="color:#4285F4"></i>Google</div>
+      <div class="partner-item">Paytm</div>
+      <div class="partner-item"><i class="bi bi-meta me-2" style="color:#0866ff"></i>Meta</div>
+      <div class="partner-item">AWS</div>
+      <div class="partner-item">Tata Tele Business</div>
+      <div class="partner-item">Truecaller</div>
+      <div class="partner-item"><i class="bi bi-google me-2" style="color:#4285F4"></i>Google</div>
+      <div class="partner-item">Paytm</div>
+      <div class="partner-item"><i class="bi bi-meta me-2" style="color:#0866ff"></i>Meta</div>
+      <div class="partner-item">AWS</div>
+      <div class="partner-item">Tata Tele Business</div>
+      <div class="partner-item">Truecaller</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label justify-content-center">Our Commitment</div>
+      <h2 class="section-title">Why Choose <span>Us?</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <h6>Recognized by Govt. of India</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-emoji-smile-fill"></i></div>
+          <h6>5 Lakh+ Happy Customers</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-award-fill"></i></div>
+          <h6>ISO Certified</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-shield-lock-fill"></i></div>
+          <h6>Data Security & Trust</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-person-badge-fill"></i></div>
+          <h6>Trained & Professional Experts</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-clock-history"></i></div>
+          <h6>On Time Service</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+          <h6>Super Fast Service</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-currency-rupee"></i></div>
+          <h6>Affordable</h6>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 reveal">
+      <p style="font-size:0.85rem;color:var(--text-muted)"><i class="bi bi-headset me-1" style="color:var(--orange)"></i>We are not taking requests for legal consultancy services. Our customer support is open 24x7.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:2px">Call Us Now</div>
+      <a href="tel:08069029400" class="phone"><i class="bi bi-telephone-fill me-2"></i>08069029400</a>
+    </div>
+    <div>
+      <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:2px">Email</div>
+      <a href="mailto:info@onlinelegalindia.com" class="email"><i class="bi bi-envelope-fill me-2"></i>info@onlinelegalindia.com</a>
+    </div>
+    <div>
+      <a href="https://www.onlinelegalindia.com/services/" class="btn-outline-oli" style="color:#fff;border-color:rgba(255,255,255,0.4)">Get Started Today <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-3">
+        <div class="footer-logo-text">Online <span>Legal</span> India</div>
+        <div class="footer-tagline">India's #1 Legal & Compliance Platform</div>
+        <p style="font-size:0.8rem;margin-top:1.2rem;color:rgba(255,255,255,0.45);line-height:1.8">
+          A brand of FastInfo Legal Services Pvt. Ltd., registered under the Companies Act, 2013.
+        </p>
+        <div class="footer-social mt-3">
+          <a href="https://www.facebook.com/OnlineLegalIndia/" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://twitter.com/onlinelegalind" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.linkedin.com/company/online-legal-india/" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://www.instagram.com/online_legal_india/" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.youtube.com/c/OnlineLegalIndia" title="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="mailto:info@onlinelegalindia.com" title="Email"><i class="bi bi-envelope-fill"></i></a>
+        </div>
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <a href="https://play.google.com/store/apps/details?id=onlinelegalindia.com.onlinelegalindia" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.7);border-radius:8px;padding:8px 14px;text-decoration:none;font-size:0.75rem;display:inline-flex;align-items:center;gap:6px"><i class="bi bi-google-play"></i> Google Play</a>
+          <a href="https://apps.apple.com/in/app/online-legal-india/id1573385779" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.7);border-radius:8px;padding:8px 14px;text-decoration:none;font-size:0.75rem;display:inline-flex;align-items:center;gap:6px"><i class="bi bi-apple"></i> App Store</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6>Business Registration</h6>
+        <ul>
+          <li><a href="https://www.onlinelegalindia.com/services/company-registration/private-company-registration/">Private Limited Company</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/company-registration/llp-partnership/">Limited Liability Partnership</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/company-registration/one-person-company-registration/">One Person Company</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/company-registration/public-limited-company/">Public Limited Company</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/company-registration/section-8-company-registration/">Section 8 Company</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6>Licenses</h6>
+        <ul>
+          <li><a href="https://www.onlinelegalindia.com/services/fssai-registration/">FSSAI [Food License]</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/fssai-renewal/">FSSAI Renewal</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/online-iec-code-import-export-license/">IEC [Import/Export Code]</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/iec-certificate-modification/">IEC Certificate Modification</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/bis-certificate/">BIS Certificate</a></li>
+        </ul>
+        <h6 class="mt-4">Registration</h6>
+        <ul>
+          <li><a href="https://www.onlinelegalindia.com/services/trademark-registration/">TM Registration</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/trademark-objection-reply/">TM Objection</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/trademark-renewal/">TM Renewal</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/online-copyright-registration/">Copyright Registration</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/iso-registration/">ISO Registration</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6>GST</h6>
+        <ul>
+          <li><a href="https://www.onlinelegalindia.com/services/gst-registration/">GST Registration</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/gst-return-filing/">GST Filing</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/gst-modification/">GST Modification</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/gst-cancellation/">GST Cancellation</a></li>
+        </ul>
+        <h6 class="mt-4">Accounting & Tax</h6>
+        <ul>
+          <li><a href="https://www.onlinelegalindia.com/services/online-tax-pfesi-registration/">PF-ESIC Registration</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/online-tax-pfesi-return/">PF-ESIC Return Filing</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/online-bookkeeping-service/">Online Bookkeeping</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-3">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="https://www.onlinelegalindia.com/about/">About Us</a></li>
+          <li><a href="https://www.fastinfo.com/career">Careers</a></li>
+          <li><a href="https://www.onlinelegalindia.com/contact/">Contact Us</a></li>
+          <li><a href="https://www.onlinelegalindia.com/blogs/">Blogs</a></li>
+          <li><a href="https://www.onlinelegalindia.com/news/">News</a></li>
+          <li><a href="https://www.onlinelegalindia.com/press-release/">Press Release</a></li>
+          <li><a href="https://www.onlinelegalindia.com/services/founders-discussion-table/">Events</a></li>
+          <li><a href="mailto:complain@fastinfo.com">Grievance: complain@fastinfo.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-disclaimer">
+      <strong>Website Disclaimer:</strong> This website is privately operated and not affiliated with any government entity. We do not represent or are affiliated with, endorsed by, or in any way connected to any government body or department. The form provided is not for official registration purposes; rather, it's designed to gather information from our clients to help us better understand their business or needs. By continuing to use this website, you acknowledge that we are a private company. We offer assistance based on customer requests, and the fees collected on this website are charged as a platform fee. We reserve the right to outsource matters as deemed necessary. This platform does not offer legal services, nor does it provide legal advice or representation. We strongly recommend consulting with a qualified lawyer or law firm.
+    </div>
+
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+      <span>Copyrights 2019 - 2026 Online Legal India. All rights reserved.</span>
+      <div>
+        <a href="https://www.onlinelegalindia.com/policy/refund-policy/">Refund Policy</a>
+        <a href="https://www.onlinelegalindia.com/policy/privacy-policy/">Privacy Policy</a>
+        <a href="https://www.onlinelegalindia.com/policy/terms-and-conditions/">Terms & Conditions</a>
+        <a href="https://www.startupindia.gov.in/content/sih/en/profile.Startup.5f9ba89fe4b0b821042074a6.html" target="_blank">Recognised by DPIIT, Govt. of India</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Navbar scroll shadow
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.navbar');
+  if (window.scrollY > 10) {
+    nav.style.boxShadow = '0 4px 32px rgba(10,31,68,0.14)';
+  } else {
+    nav.style.boxShadow = '0 2px 24px rgba(10,31,68,0.08)';
+  }
+});
+</script>
+</body>
+</html>
